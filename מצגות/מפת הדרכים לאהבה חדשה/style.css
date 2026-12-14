@@ -1,0 +1,187 @@
+/* עולם: "עץ הלב" — שמנת חמה, טרקוטה, ירוק עמוק וחום גזע. העץ מהלוגו גדל מפרק לפרק ונפתח לגמרי בסיום */
+:root{--bg:#faf4ea;--bg-top:#fbf6ee;--bg-bottom:#f4e9da;--fg:#2a2420;--muted:#6f625a;
+  --terra:#c0571e;--coral:#e07a6e;--green:#1f5a3e;--bark:#6b3f24;--blush:#f6d9cc;--sand:#f1e6d4;--paper:#fffaf3;
+  --font-display:'Heebo';--font-body:'Heebo';--font-quote:'Frank Ruhl Libre'}
+
+/* רקע בהיר עם עומק */
+.slide{--slide-bg:radial-gradient(1100px 700px at 85% 10%,rgba(246,217,204,.55),transparent 70%),radial-gradient(900px 700px at 10% 95%,rgba(241,230,212,.9),transparent 70%),linear-gradient(180deg,#fbf6ee,#f6ecdf)}
+.t{color:var(--green);font-size:72px;top:58px}
+.slide p,.slide li,.slide div{color:var(--fg)}
+.en{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.tree-img{mix-blend-mode:multiply}
+
+/* תג פרק: עיגול חותם בפינה הימנית העליונה */
+.chap{position:absolute;top:48px;right:64px;width:150px;height:150px;border-radius:50%;background:var(--terra);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:6;
+  box-shadow:0 10px 30px rgba(192,87,30,.28),inset 0 0 0 6px rgba(255,255,255,.25)}
+.chap span{color:#fff;font-size:30px;font-weight:700;line-height:1}
+.chap b{color:#fff;font-size:64px;font-weight:900;line-height:1}
+
+/* העץ שגדל: חיתוך מלמטה למעלה לפי מספר הפרק */
+.grow{position:absolute;left:40px;bottom:24px;width:270px;height:240px;z-index:1;pointer-events:none;opacity:.95}
+.grow img{width:100%;height:100%;object-fit:contain;clip-path:inset(var(--to) 0 0 0)}
+.slide.active .grow img{animation:grow 1.8s var(--ease) both}
+@keyframes grow{from{clip-path:inset(var(--from) 0 0 0)}to{clip-path:inset(var(--to) 0 0 0)}}
+
+/* 1. שער */
+.u1 .tree{position:absolute;left:710px;top:40px;width:500px;height:430px;object-fit:contain}
+.u1.active .tree{animation:grow1 2.4s var(--ease) both}
+@keyframes grow1{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.u1 h1{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:124px;font-weight:900;line-height:1.02;color:var(--green);letter-spacing:-.02em}
+.u1 .sub{position:absolute;left:0;right:0;top:745px;text-align:center;font-size:42px;line-height:1.4;color:var(--fg)}
+.u1 .who{position:absolute;right:120px;bottom:70px;text-align:right}
+.u1 .who b{display:block;font-size:46px;font-weight:900;color:var(--terra)}
+.u1 .who span{display:block;font-size:34px;color:var(--muted)}
+.u1 .brand{position:absolute;left:120px;bottom:82px;font-family:var(--font-quote);font-size:44px;font-weight:700;color:var(--bark)}
+
+/* 2. מה תמצאו: דרך מתפתלת עם 8 תחנות */
+.u2 svg.road{position:absolute;inset:0;width:1920px;height:1080px;z-index:0}
+.u2 .road path{fill:none;stroke:var(--terra);stroke-width:7;stroke-linecap:round;stroke-dasharray:4 22;opacity:.55}
+.st{position:absolute;width:380px;text-align:center;z-index:2}
+.st .n{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:var(--paper);border:6px solid var(--c,var(--terra));color:var(--c,var(--terra));font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(107,63,36,.15)}
+.st p{font-size:32px;line-height:1.3;font-weight:600}
+.u2 .r1{top:205px}.u2 .r2{top:595px}
+
+/* 3. מי אני */
+.u3 .half img{object-position:50% 20%}
+.u3 .col{position:absolute;left:110px;width:880px;top:70px}
+.u3 h2{font-size:68px;font-weight:900;color:var(--green);text-align:center}
+.u3 .hi{margin-top:26px;font-size:52px;font-weight:900;color:var(--fg);line-height:1.15}
+.u3 .role{font-size:38px;color:var(--terra);font-weight:700;margin-top:6px}
+.u3 .ps{margin-top:30px}
+.u3 .ps p{font-size:31px;line-height:1.45;margin-bottom:20px;transition:opacity .7s}
+.u3.at2 .ps .p1,.u3.at3 .ps .p1,.u3.at3 .ps .p2{opacity:.45}
+.u3 .go{position:absolute;left:110px;width:880px;top:930px;text-align:center;font-family:var(--font-quote);font-size:54px;font-weight:700;color:var(--terra)}
+.u3 .half{width:930px}
+
+/* 4. פרק 1 */
+.u4 .stack{position:absolute;left:330px;right:330px;top:300px}
+.u4 .pg{text-align:center}
+.u4 .pg .ic{width:110px;height:110px;margin:0 auto 34px;border-radius:50%;background:var(--blush);color:var(--terra);display:flex;align-items:center;justify-content:center}
+.u4 .pg .ic svg{width:56px;height:56px}
+.u4 .pg p{font-size:44px;line-height:1.5}
+.u4 .verdict{background:radial-gradient(900px 600px at 50% 60%,#fbe9df,#f6d9cc)}
+.u4 .verdict p{color:var(--green);font-size:96px;line-height:1.2}
+.u4 .verdict p span{display:block;color:var(--terra);font-size:72px}
+.u4 .verdict .vt{width:260px;height:220px;object-fit:contain}
+
+/* 5. פרק 2 */
+.u5 .intro{position:absolute;left:0;right:0;top:185px;text-align:center;font-size:40px;color:var(--muted)}
+.qc{position:absolute;width:780px;height:190px;padding:34px 44px 30px 130px;background:var(--paper);border-radius:28px;border-right:12px solid var(--c);box-shadow:0 14px 36px rgba(107,63,36,.10);display:flex;align-items:center}
+.qc p{font-size:36px;line-height:1.38;font-weight:600}
+.qc i{position:absolute;left:34px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--font-quote);font-size:110px;font-weight:900;color:var(--c);opacity:.35;line-height:1}
+.u5 .q1{right:150px;top:290px}.u5 .q2{left:150px;top:290px}.u5 .q3{right:150px;top:520px}.u5 .q4{left:150px;top:520px}
+.u5 .task{position:absolute;left:250px;right:250px;top:780px;padding:36px 60px;border-radius:30px;background:var(--terra);text-align:center}
+.u5 .task p{color:#fff;font-size:40px;line-height:1.4;font-weight:700}
+
+/* 6. פרק 3: שני צדדים */
+.u6 .intro{position:absolute;left:300px;right:300px;top:185px;text-align:center;font-size:38px;line-height:1.4;color:var(--muted)}
+.side{position:absolute;top:350px;width:800px;height:640px;border-radius:32px;padding:40px 50px}
+.side h3{font-size:46px;font-weight:900;margin-bottom:22px;text-align:center}
+.side ul{list-style:none}
+.side li{font-size:31px;line-height:1.36;margin-bottom:22px;padding-right:44px;position:relative}
+.side li b{font-weight:800}
+.side li::before{content:"";position:absolute;right:0;top:14px;width:20px;height:20px;border-radius:50%;background:var(--c)}
+.u6 .stop{right:120px;background:#efe7dc;--c:#a59484}
+.u6 .stop h3{color:#7d6d61}
+.u6 .start{left:120px;background:var(--paper);--c:var(--terra);box-shadow:0 0 0 4px var(--terra),0 18px 50px rgba(192,87,30,.18)}
+.u6 .start h3{color:var(--terra)}
+.u6.at2 .stop{opacity:.55;transition:opacity 1s}
+
+/* 7. פרק 4: הטלפון */
+.phone{position:absolute;left:150px;top:200px;width:620px;height:820px;border-radius:64px;background:#2a2420;padding:22px;box-shadow:0 30px 70px rgba(42,36,32,.3)}
+.phone .scr{width:100%;height:100%;border-radius:46px;background:#f4ece2;padding:70px 34px 30px;position:relative;overflow:hidden}
+.phone .scr::before{content:"";position:absolute;top:20px;left:50%;width:130px;height:28px;margin-left:-65px;border-radius:20px;background:#2a2420}
+.bub{border-radius:30px;padding:26px 30px;font-size:32px;line-height:1.4;margin-bottom:24px;max-width:94%}
+.bub.in{background:#fff;border-top-right-radius:8px}
+.bub.tip{background:var(--blush);border-top-left-radius:8px;margin-right:auto}
+.bub.tip b{display:block;color:var(--terra);font-size:36px;font-weight:900;margin-bottom:6px}
+.u7 ul{position:absolute;right:120px;width:930px;top:210px;list-style:none}
+.u7 li{font-size:33px;line-height:1.38;margin-bottom:28px;padding-right:80px;position:relative}
+.u7 li .ic{position:absolute;right:0;top:0;width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
+.u7 li .ic svg{width:30px;height:30px}
+.u7 li b{color:var(--green);font-weight:800}
+
+/* 8. פרק 5 */
+.u8 .intro{position:absolute;left:300px;right:300px;top:180px;text-align:center;font-size:38px;line-height:1.4;color:var(--muted)}
+.tile6{position:absolute;width:790px;display:flex;gap:26px;align-items:flex-start}
+.tile6 .ic{flex:none;width:76px;height:76px;border-radius:22px;background:var(--blush);color:var(--terra);display:flex;align-items:center;justify-content:center}
+.tile6 .ic svg{width:40px;height:40px}
+.tile6 p{font-size:32px;line-height:1.38}
+.tile6 b{color:var(--terra);font-weight:800}
+.u8 .a{right:130px}.u8 .bb{left:130px}
+.u8 .y1{top:360px}.u8 .y2{top:560px}.u8 .y3{top:760px}
+.u8 .verdict{background:rgba(250,244,234,.94);backdrop-filter:blur(8px)}
+.u8 .verdict .say{font-size:46px;color:var(--muted);font-family:var(--font-body)}
+.u8 .verdict p.q{color:var(--green);font-size:84px}
+
+/* 9. פרק 6 */
+.u9 .intro{position:absolute;left:220px;right:220px;top:180px;text-align:center;font-size:35px;line-height:1.45}
+.u9 .box{position:absolute;top:400px;width:820px;height:480px;border-radius:32px;padding:38px 48px}
+.u9 .box h3{font-size:42px;font-weight:900;text-align:center;margin-bottom:26px}
+.u9 .ask{right:110px;background:var(--paper);box-shadow:0 14px 36px rgba(107,63,36,.10)}
+.u9 .ask h3{color:var(--green)}
+.u9 .ask p{font-size:31px;line-height:1.4;margin-bottom:20px;padding-right:40px;position:relative}
+.u9 .ask p::before{content:"";position:absolute;right:0;top:14px;width:18px;height:18px;border-radius:50%;background:var(--green)}
+.u9 .sep{left:110px;background:var(--sand)}
+.u9 .sep h3{color:var(--terra)}
+.u9 .three{display:flex;justify-content:space-between;gap:16px}
+.u9 .three div{width:230px;height:230px;border-radius:50%;background:var(--paper);border:5px solid var(--terra);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:31px;font-weight:700;line-height:1.25}
+.u9 .three div:nth-child(2){border-color:var(--coral)}.u9 .three div:nth-child(3){border-color:var(--bark)}
+.u9 .sep .then{margin-top:26px;text-align:center;font-size:30px;line-height:1.35}
+.u9 .line{position:absolute;left:200px;right:200px;top:930px;padding:22px 40px;border-radius:22px;background:#fbe3dc;border-right:10px solid #b3362a;text-align:center}
+.u9 .line p{font-size:33px;font-weight:700;color:#8e2a20}
+
+/* 10. פרק 7 */
+.u10 .stack{position:absolute;left:260px;right:260px;top:250px}
+.pat{display:flex;gap:56px;align-items:center}
+.pat .num{flex:none;width:230px;height:230px;border-radius:50%;background:var(--c);color:#fff;font-size:150px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(107,63,36,.2)}
+.pat h3{font-size:58px;font-weight:900;color:var(--c);line-height:1.15;margin-bottom:22px}
+.pat p{font-size:38px;line-height:1.48}
+.u10 .guide{position:absolute;left:260px;right:260px;top:790px;padding:34px 50px;border-radius:30px;background:var(--green);text-align:center}
+.u10 .guide p{color:#fff;font-size:34px;line-height:1.45}
+.u10 .guide p.wa{font-size:42px;font-weight:900;color:#ffe3d4}
+
+/* 11. פרק 8: מדרגות של אמון */
+.u11 .intro{position:absolute;left:0;right:0;top:180px;text-align:center;font-family:var(--font-quote);font-size:46px;font-weight:700;color:var(--terra)}
+.stone{position:absolute;width:318px;height:330px;border-radius:36px 36px 14px 14px;padding:30px 26px;background:var(--paper);border-top:12px solid var(--c);box-shadow:0 18px 40px rgba(107,63,36,.14);text-align:center}
+.stone b{display:block;font-size:34px;font-weight:900;color:var(--c);margin-bottom:12px;line-height:1.15}
+.stone p{font-size:29px;line-height:1.36}
+.u11 .s1{right:110px;top:600px;--c:var(--green)}
+.u11 .s2{right:450px;top:540px;--c:var(--terra)}
+.u11 .s3{right:790px;top:480px;--c:var(--bark)}
+.u11 .s4{right:1130px;top:420px;--c:var(--coral)}
+.u11 .s5{right:1470px;top:360px;--c:var(--green)}
+.u11 .end{position:absolute;left:330px;right:330px;top:975px;text-align:center;font-size:34px;font-weight:700;color:var(--green)}
+
+/* 12. מה הלאה */
+.u12 .ps{position:absolute;right:120px;width:930px;top:220px}
+.u12 .ps p{font-size:34px;line-height:1.5;margin-bottom:30px;transition:opacity .7s}
+.u12.dim-past .ps p{opacity:1}
+.u12.at2 .ps .p1,.u12.at3 .ps .p1,.u12.at3 .ps .p2,.u12.at4 .ps p{opacity:.5}
+.u12 .inv{position:absolute;left:120px;top:250px;width:640px;padding:54px 50px;border-radius:40px;background:var(--terra);text-align:center;box-shadow:0 24px 60px rgba(192,87,30,.3)}
+.u12 .inv h3{color:#fff;font-family:var(--font-quote);font-size:62px;font-weight:900;margin-bottom:24px}
+.u12 .inv p{color:#fff;font-size:36px;line-height:1.45}
+.u12 .inv .wa{margin-top:34px;padding-top:30px;border-top:2px solid rgba(255,255,255,.4);font-size:44px;font-weight:900}
+
+/* 13. סיום */
+.u13 .tree{position:absolute;left:150px;top:150px;width:640px;height:560px;object-fit:contain}
+.u13.active .tree{animation:grow1 2.6s var(--ease) both}
+.u13 .bless{position:absolute;right:130px;width:930px;top:200px;font-family:var(--font-quote);text-align:center}
+.u13 .bless p{font-size:58px;font-weight:700;line-height:1.3;color:var(--green)}
+.u13 .bless p + p{margin-top:28px;font-size:44px;color:var(--fg)}
+.u13 .name{position:absolute;right:130px;width:930px;top:640px;text-align:center;font-size:62px;font-weight:900;color:var(--terra)}
+.u13 .contact{position:absolute;left:150px;right:150px;top:790px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 50px}
+.u13 .contact p{font-size:32px;color:var(--bark)}
+.u13 .contact p.brand{width:100%;text-align:center;font-family:var(--font-quote);font-size:44px;font-weight:700;color:var(--bark)}
+
+/* תיקונים אחרי בדיקה */
+.tree-img{mix-blend-mode:normal}
+.slide:has(.chap) .t{padding:0 250px}
+.u10 .t{font-size:58px}
+.u10 .guide{left:380px}
+.u8 .verdict p.q{font-size:70px}
+.u8 .verdict{padding:0 180px}
+.u11 .stone{transform-origin:bottom}
+.u11 .s1{top:560px}.u11 .s2{top:500px}.u11 .s3{top:440px}.u11 .s4{top:380px}.u11 .s5{top:320px}
+.u11 .end{top:925px;left:200px;right:200px}
+.u5 .task{left:340px;right:250px}

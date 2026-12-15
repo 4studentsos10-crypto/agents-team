@@ -185,3 +185,7 @@
 .u11 .s1{top:560px}.u11 .s2{top:500px}.u11 .s3{top:440px}.u11 .s4{top:380px}.u11 .s5{top:320px}
 .u11 .end{top:925px;left:200px;right:200px}
 .u5 .task{left:340px;right:250px}
+
+.u10 .stack{top:300px}
+.u12 .ps{top:290px}
+.u12 .mh{position:absolute;right:120px;width:930px;top:195px;font-family:var(--font-quote);font-size:54px;font-weight:900;color:var(--terra);margin-bottom:26px}
